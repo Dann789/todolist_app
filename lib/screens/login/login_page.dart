@@ -107,7 +107,7 @@ class _LoginPageState extends State<LoginPage> {
               SizedBox(height: 40),
               // Container untuk input dan tombol
               SizedBox(
-                width: 350,
+                width: MediaQuery.of(context).size.width * 0.8,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -191,7 +191,7 @@ class _LoginPageState extends State<LoginPage> {
                         onPressed: login,
                         style: ElevatedButton.styleFrom(
                           backgroundColor: darkBlue,
-                          padding: EdgeInsets.symmetric(vertical: 20),
+                          padding: EdgeInsets.symmetric(vertical: 15),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8),
                           ),

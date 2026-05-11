@@ -11,7 +11,7 @@ class OverviewCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: MediaQuery.of(context).size.width * 0.45,
-      padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 18),
+      padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 10),
       decoration: BoxDecoration(
         color: color.withOpacity(0.5),
         borderRadius: BorderRadius.circular(16),
@@ -25,14 +25,12 @@ class OverviewCard extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          // Icon di kiri
           Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               icon,
             ],
           ),
-          // Text dan count di kanan
           Column(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.start,
