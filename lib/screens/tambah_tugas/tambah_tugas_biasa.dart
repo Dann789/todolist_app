@@ -92,7 +92,7 @@ class _TambahTugasBiasaState extends State<TambahTugasBiasa> {
                 GestureDetector(
                   onTap: () async {
                     FocusScope.of(context).unfocus();
-                    DateTime? picked;
+                    DateTime? picked = _selectedDate ?? DateTime.now();
                     await showDialog(
                       context: context,
                       builder: (context) {

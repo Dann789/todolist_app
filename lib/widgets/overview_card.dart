@@ -38,7 +38,7 @@ class OverviewCard extends StatelessWidget {
               Text(
                 text,
                 style: const TextStyle(
-                  fontSize: 15,
+                  fontSize: 14,
                   color: Colors.black87,
                   fontWeight: FontWeight.w600,
                 ),
@@ -46,7 +46,7 @@ class OverviewCard extends StatelessWidget {
               Text(
                 '$count',
                 style: const TextStyle(
-                  fontSize: 25,
+                  fontSize: 24,
                   fontWeight: FontWeight.bold,
                   color: Colors.black,
                 ),

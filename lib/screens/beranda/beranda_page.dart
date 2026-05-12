@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:todolist_app/core/color/colors.dart';
 import 'package:todolist_app/db/database_instance.dart';
@@ -25,6 +26,13 @@ class _BerandaPageState extends State<BerandaPage> {
 
   @override
   void initState() {
+    SystemChrome.setSystemUIOverlayStyle(
+      SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent, // atau warna lain
+        statusBarIconBrightness: Brightness.dark, // atau Brightness.light
+        statusBarBrightness: Brightness.light, // untuk iOS
+      ),
+    );
     super.initState();
     _fetchTugasCount();
   }
@@ -52,7 +60,7 @@ class _BerandaPageState extends State<BerandaPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const WelcomeCard(),
-                const SizedBox(height: 30),
+                const SizedBox(height: 20),
                 Text(
                   DateFormat(
                     'EEEE, d MMMM yyyy',

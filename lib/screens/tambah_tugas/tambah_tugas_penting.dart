@@ -92,7 +92,7 @@ class _TambahTugasPentingState extends State<TambahTugasPenting> {
                 GestureDetector(
                   onTap: () async {
                     FocusScope.of(context).unfocus();
-                    DateTime? picked;
+                    DateTime? picked = _selectedDate ?? DateTime.now();
                     await showDialog(
                       context: context,
                       builder: (context) {

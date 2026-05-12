@@ -17,44 +17,44 @@ class _PengaturanPageState extends State<PengaturanPage> {
   bool _obscureNew = true;
 
   Future<void> changePassword() async {
-  if (_formKey.currentState?.validate() != true) return;
+    if (_formKey.currentState?.validate() != true) return;
 
-  final db = DatabaseInstance();
-  final user = await db.getUserData('user', _oldPassController.text);
+    final db = DatabaseInstance();
+    final user = await db.getUserData('user', _oldPassController.text);
 
-  if (user == null) {
+    if (user == null) {
+      // ignore: use_build_context_synchronously
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Password lama salah!'),
+          backgroundColor: Colors.red,
+        ),
+      );
+      return;
+    }
+
+    if (_oldPassController.text == _newPassController.text) {
+      // ignore: use_build_context_synchronously
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Password baru tidak boleh sama dengan password lama!'),
+          backgroundColor: Colors.orange,
+        ),
+      );
+      return;
+    }
+
+    await db.updatePassword(user['id'], _newPassController.text);
     // ignore: use_build_context_synchronously
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
-        content: Text('Password lama salah!'),
-        backgroundColor: Colors.red,
+        content: Text('Password berhasil diubah!'),
+        backgroundColor: Colors.green,
       ),
     );
-    return;
+    _oldPassController.clear();
+    _newPassController.clear();
   }
-
-  if (_oldPassController.text == _newPassController.text) {
-    // ignore: use_build_context_synchronously
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Password baru tidak boleh sama dengan password lama!'),
-        backgroundColor: Colors.orange,
-      ),
-    );
-    return;
-  }
-
-  await db.updatePassword(user['id'], _newPassController.text);
-  // ignore: use_build_context_synchronously
-  ScaffoldMessenger.of(context).showSnackBar(
-    const SnackBar(
-      content: Text('Password berhasil diubah!'),
-      backgroundColor: Colors.green,
-    ),
-  );
-  _oldPassController.clear();
-  _newPassController.clear();
-}
 
   @override
   Widget build(BuildContext context) {
@@ -118,9 +118,16 @@ class _PengaturanPageState extends State<PengaturanPage> {
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(8),
                           ),
-                          contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 8,
+                          ),
                           suffixIcon: IconButton(
-                            icon: Icon(_obscureOld ? Icons.visibility_off : Icons.visibility),
+                            icon: Icon(
+                              _obscureOld
+                                  ? Icons.visibility_off
+                                  : Icons.visibility,
+                            ),
                             onPressed: () {
                               setState(() {
                                 _obscureOld = !_obscureOld;
@@ -153,9 +160,16 @@ class _PengaturanPageState extends State<PengaturanPage> {
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(8),
                           ),
-                          contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 8,
+                          ),
                           suffixIcon: IconButton(
-                            icon: Icon(_obscureNew ? Icons.visibility_off : Icons.visibility),
+                            icon: Icon(
+                              _obscureNew
+                                  ? Icons.visibility_off
+                                  : Icons.visibility,
+                            ),
                             onPressed: () {
                               setState(() {
                                 _obscureNew = !_obscureNew;
@@ -216,21 +230,43 @@ class _PengaturanPageState extends State<PengaturanPage> {
                 ),
                 child: Row(
                   children: [
-                    const CircleAvatar(
-                      radius: 28,
-                      backgroundColor: Color(0xFFE0E0E0),
-                      child: Icon(Icons.person, size: 36, color: Colors.grey),
+                    ClipOval(
+                      child: Image.asset(
+                        'assets/images/foto-profile.jpg',
+                        fit: BoxFit.cover,
+                        width: 56,
+                        height: 56,
+                      ),
                     ),
                     const SizedBox(width: 16),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: const [
-                          Text('Muhammad Wildan Ramadhana', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
+                          Text(
+                            'Muhammad Wildan Ramadhana',
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 15,
+                            ),
+                          ),
                           SizedBox(height: 2),
-                          Text('NIM: 2241760086', style: TextStyle(fontSize: 13, color: Colors.black54)),
+                          Text(
+                            'NIM: 2241760086',
+                            style: TextStyle(
+                              fontSize: 13,
+                              color: Colors.black54,
+                            ),
+                          ),
                           SizedBox(height: 2),
-                          Text('Developer Aplikasi', style: TextStyle(fontSize: 13, color: darkBlue, fontWeight: FontWeight.bold)),
+                          Text(
+                            'Developer Aplikasi',
+                            style: TextStyle(
+                              fontSize: 13,
+                              color: darkBlue,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
                         ],
                       ),
                     ),
