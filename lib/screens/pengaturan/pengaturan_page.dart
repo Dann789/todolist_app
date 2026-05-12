@@ -260,6 +260,24 @@ class _PengaturanPageState extends State<PengaturanPage> {
                           ),
                           SizedBox(height: 2),
                           Text(
+                            'Jurusan Teknologi Informasi',
+                            style: TextStyle(
+                              fontSize: 13,
+                              color: Colors.red,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          SizedBox(height: 2),
+                          Text(
+                            'Politeknik Negeri Malang',
+                            style: TextStyle(
+                              fontSize: 13,
+                              color: Colors.red,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          SizedBox(height: 2),
+                          Text(
                             'Developer Aplikasi',
                             style: TextStyle(
                               fontSize: 13,

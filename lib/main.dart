@@ -17,6 +17,7 @@ Future<void> main() async {
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
       statusBarIconBrightness: Brightness.dark,
+      statusBarBrightness: Brightness.light,
     ),
   );
   await initializeDateFormatting('id_ID', null).then((_) => runApp(MyApp()));

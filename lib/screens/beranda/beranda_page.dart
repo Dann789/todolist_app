@@ -26,13 +26,6 @@ class _BerandaPageState extends State<BerandaPage> {
 
   @override
   void initState() {
-    SystemChrome.setSystemUIOverlayStyle(
-      SystemUiOverlayStyle(
-        statusBarColor: Colors.transparent, // atau warna lain
-        statusBarIconBrightness: Brightness.dark, // atau Brightness.light
-        statusBarBrightness: Brightness.light, // untuk iOS
-      ),
-    );
     super.initState();
     _fetchTugasCount();
   }
@@ -51,6 +44,16 @@ class _BerandaPageState extends State<BerandaPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        title: const Text('Beranda', style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        systemOverlayStyle: const SystemUiOverlayStyle(
+          statusBarColor: Colors.transparent,
+          statusBarIconBrightness: Brightness.dark,
+          statusBarBrightness: Brightness.light,
+        ),
+      ),
       backgroundColor: const Color(0xFFF5F7FA),
       body: SafeArea(
         child: Padding(
@@ -100,7 +103,7 @@ class _BerandaPageState extends State<BerandaPage> {
                 ),
                 const SizedBox(height: 10),
                 ChartCard(dataPerHari: dataTugasSelesaiPerHari),
-                const SizedBox(height: 20),
+                const SizedBox(height: 15),
                 const Text(
                   'Menu Utama',
                   style: TextStyle(
